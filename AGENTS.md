@@ -1,65 +1,82 @@
-# 项目上下文
+# AGENTS.md - Offer捕手
 
-### 版本技术栈
+## 项目概述
+
+Offer捕手是一个智能求职匹配平台，通过结构化建模用户能力与岗位需求，结合匹配算法与交互设计，实现可解释、可优化的求职决策。
+
+## 技术栈
 
 - **Framework**: Next.js 16 (App Router)
 - **Core**: React 19
 - **Language**: TypeScript 5
 - **UI 组件**: shadcn/ui (基于 Radix UI)
 - **Styling**: Tailwind CSS 4
+- **State Management**: Zustand (persist middleware)
+- **Animation**: Framer Motion
+- **Charts**: Progress bars (shadcn/ui Progress)
+- **Database**: Supabase (PostgreSQL)
 
 ## 目录结构
 
 ```
-├── public/                 # 静态资源
-├── scripts/                # 构建与启动脚本
-│   ├── build.sh            # 构建脚本
-│   ├── dev.sh              # 开发环境启动脚本
-│   ├── prepare.sh          # 预处理脚本
-│   └── start.sh            # 生产环境启动脚本
 ├── src/
-│   ├── app/                # 页面路由与布局
-│   ├── components/ui/      # Shadcn UI 组件库
-│   ├── hooks/              # 自定义 Hooks
-│   ├── lib/                # 工具库
-│   │   └── utils.ts        # 通用工具函数 (cn)
-│   └── server.ts           # 自定义服务端入口
-├── next.config.ts          # Next.js 配置
-├── package.json            # 项目依赖管理
-└── tsconfig.json           # TypeScript 配置
+│   ├── app/
+│   │   ├── page.tsx              # 首页 - 功能入口
+│   │   ├── layout.tsx            # 全局布局
+│   │   ├── globals.css           # 全局样式与主题变量
+│   │   ├── profile/page.tsx      # 用户画像构建页
+│   │   ├── jobs/page.tsx         # 岗位浏览页
+│   │   ├── result/page.tsx       # 匹配结果页
+│   │   ├── simulator/page.tsx    # 模拟优化页
+│   │   └── api/
+│   │       ├── jobs/route.ts     # GET /api/jobs
+│   │       ├── user/route.ts     # POST /api/user
+│   │       ├── match/route.ts    # POST /api/match
+│   │       └── seed/route.ts     # POST /api/seed
+│   ├── components/
+│   │   ├── ui/                   # Shadcn UI 组件库
+│   │   └── hydration-guard.tsx   # SSR/Client 水合保护
+│   ├── lib/
+│   │   ├── store.ts              # Zustand 全局状态
+│   │   ├── matching.ts           # 匹配算法核心
+│   │   └── utils.ts              # 工具函数
+│   └── storage/database/
+│       ├── shared/schema.ts      # Drizzle 数据库表定义
+│       └── supabase-client.ts    # Supabase 客户端
 ```
 
-- 项目文件（如 app 目录、pages 目录、components 等）默认初始化到 `src/` 目录下。
+## API 接口
 
-## 包管理规范
+| 接口 | 方法 | 说明 |
+|------|------|------|
+| `/api/jobs` | GET | 获取岗位列表 |
+| `/api/user` | POST | 创建用户画像 |
+| `/api/match` | POST | 计算匹配结果 |
+| `/api/seed` | POST | 初始化岗位种子数据 |
 
-**仅允许使用 pnpm** 作为包管理器，**严禁使用 npm 或 yarn**。
-**常用命令**：
-- 安装依赖：`pnpm add <package>`
-- 安装开发依赖：`pnpm add -D <package>`
-- 安装所有依赖：`pnpm install`
-- 移除依赖：`pnpm remove <package>`
+## 匹配算法
+
+```
+MatchScore = 0.5 × 技能匹配 + 0.3 × 性格匹配 + 0.2 × 偏好匹配
+```
+
+- 技能匹配 = 0.4 × 覆盖率 + 0.6 × 匹配度
+- 性格匹配 = 余弦相似度
+- 偏好匹配 = 城市/工作风格加权
+
+## 数据库表
+
+- `user_profiles` - 用户画像 (skills/personality/preference 为 JSONB)
+- `job_profiles` - 岗位数据 (skills_required/personality_fit/preference 为 JSONB)
+- `match_records` - 匹配记录
+
+## 包管理
+
+仅使用 pnpm，禁止 npm/yarn。
 
 ## 开发规范
 
-### 编码规范
-
-- 默认按 TypeScript `strict` 心智写代码；优先复用当前作用域已声明的变量、函数、类型和导入，禁止引用未声明标识符或拼错变量名。
-- 禁止隐式 `any` 和 `as any`；函数参数、返回值、解构项、事件对象、`catch` 错误在使用前应有明确类型或先完成类型收窄，并清理未使用的变量和导入。
-
-### next.config 配置规范
-
-- 配置的路径不要写死绝对路径，必须使用 path.resolve(__dirname, ...)、import.meta.dirname 或 process.cwd() 动态拼接。
-
-### Hydration 问题防范
-
-1. 严禁在 JSX 渲染逻辑中直接使用 typeof window、Date.now()、Math.random() 等动态数据。**必须使用 'use client' 并配合 useEffect + useState 确保动态内容仅在客户端挂载后渲染**；同时严禁非法 HTML 嵌套（如 <p> 嵌套 <div>）。
-2. **禁止使用 head 标签**，优先使用 metadata，详见文档：https://nextjs.org/docs/app/api-reference/functions/generate-metadata
-   1. 三方 CSS、字体等资源可在 `globals.css` 中顶部通过 `@import` 引入或使用 next/font
-   2. preload, preconnect, dns-prefetch 通过 ReactDOM 的 preload、preconnect、dns-prefetch 方法引入
-   3. json-ld 可阅读 https://nextjs.org/docs/app/guides/json-ld
-
-## UI 设计与组件规范 (UI & Styling Standards)
-
-- 模板默认预装核心组件库 `shadcn/ui`，位于`src/components/ui/`目录下
-- Next.js 项目**必须默认**采用 shadcn/ui 组件、风格和规范，**除非用户指定用其他的组件和规范。**
+- 所有组件使用 TypeScript strict 模式
+- 使用 shadcn/ui 语义化主题变量，禁止硬编码颜色
+- Zustand store 使用 persist middleware 持久化到 localStorage
+- HydrationGuard 组件处理 SSR/Client 水合问题
