@@ -1,8 +1,9 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { motion, type Variants } from 'framer-motion';
-import { Target, Briefcase, BarChart3, Sliders, Map } from 'lucide-react';
+import { Target, Briefcase, BarChart3, Sliders, Map, ArrowRight, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
@@ -59,14 +60,19 @@ export default function HomePage() {
     <div className="min-h-screen bg-background">
       {/* Header */}
       <header className="border-b border-border/60">
-        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
-          <Link href="/" className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <Target className="h-4 w-4" />
-            </div>
-            <span className="text-lg font-semibold tracking-tight">Offer捕手</span>
+        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-6">
+          <Link href="/" className="flex items-center gap-2.5">
+            <Image
+              src="/logo.png"
+              alt="鹅滴offer"
+              width={32}
+              height={32}
+              className="rounded-lg"
+              priority
+            />
+            <span className="text-lg font-semibold tracking-tight">鹅滴offer</span>
           </Link>
-          <nav className="flex items-center gap-1">
+          <nav className="hidden items-center gap-1 sm:flex">
             {features.map((f) => (
               <Link key={f.href} href={f.href}>
                 <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground">
@@ -81,16 +87,31 @@ export default function HomePage() {
       {/* Hero */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-primary/5 to-transparent" />
-        <div className="relative mx-auto max-w-5xl px-6 pb-20 pt-24">
+        <div className="relative mx-auto max-w-5xl px-6 pb-20 pt-20">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: 'easeOut' }}
             className="text-center"
           >
+            <motion.div
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ delay: 0.1, duration: 0.5 }}
+              className="mb-6 inline-block"
+            >
+              <Image
+                src="/logo.png"
+                alt="鹅滴offer"
+                width={80}
+                height={80}
+                className="mx-auto rounded-2xl shadow-lg"
+                priority
+              />
+            </motion.div>
             <div className="mb-6 inline-flex items-center rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-sm text-primary">
-              <Map className="mr-2 h-3.5 w-3.5" />
-              智能求职决策平台
+              <Sparkles className="mr-2 h-3.5 w-3.5" />
+              遇见更好的工作
             </div>
             <h1 className="mb-4 text-4xl font-bold tracking-tight sm:text-5xl">
               找到属于你的
@@ -102,8 +123,8 @@ export default function HomePage() {
             </p>
             <div className="flex items-center justify-center gap-3">
               <Link href="/profile">
-                <Button size="lg" className="px-8">
-                  开始构建画像
+                <Button size="lg" className="gap-2 px-8">
+                  开始构建画像 <ArrowRight className="h-4 w-4" />
                 </Button>
               </Link>
               <Link href="/jobs">
@@ -171,7 +192,7 @@ export default function HomePage() {
       {/* Footer */}
       <footer className="border-t border-border/60 py-8">
         <div className="mx-auto max-w-5xl px-6 text-center text-sm text-muted-foreground">
-          Offer捕手 — 让求职从盲目投递变成精准决策
+          鹅滴offer — 遇见更好的工作
         </div>
       </footer>
     </div>
