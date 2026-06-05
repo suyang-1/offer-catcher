@@ -15,11 +15,121 @@ const SEED_JOBS = [
   {
     title: '前端工程师',
     company: '腾讯',
-    description: '负责Web前端开发，使用React/Vue等框架构建高性能的用户界面，持续优化用户体验。',
+    description: '负责腾讯云控制台、企业级SaaS产品等Web前端开发，使用React/Vue构建高性能交互界面，参与前端工程化体系建设和性能优化。',
     skills_required: { 'JavaScript': 0.9, 'React': 0.8, 'TypeScript': 0.7, 'CSS': 0.8, 'Node.js': 0.5 },
     personality_fit: { '执行': 0.7, '探索': 0.8, '协作': 0.6, '细致': 0.7 },
     preference: { city: '深圳', workStyle: '坐班', salary_range: '20K-35K' },
     category: '技术',
+    salary_range: '20K-35K',
+  },
+  {
+    title: '后台开发工程师',
+    company: '腾讯',
+    description: '负责微信、QQ等核心社交产品后台服务开发，参与高并发分布式系统架构设计，保障亿级用户的服务稳定性和高可用性。',
+    skills_required: { 'C++': 0.8, 'Linux': 0.7, '分布式系统': 0.8, 'MySQL': 0.7, '网络编程': 0.7 },
+    personality_fit: { '逻辑': 0.9, '执行': 0.8, '细致': 0.8, '探索': 0.6 },
+    preference: { city: '深圳', workStyle: '坐班', salary_range: '22K-40K' },
+    category: '技术',
+    salary_range: '22K-40K',
+  },
+  {
+    title: '游戏客户端开发',
+    company: '腾讯',
+    description: '参与《王者荣耀》《和平精英》等自研或代理游戏客户端开发，使用Unreal Engine/Unity引擎实现游戏核心玩法和画面表现优化。',
+    skills_required: { 'C++': 0.9, 'Unreal Engine': 0.7, 'Unity': 0.6, '图形学': 0.7, '数据结构': 0.8 },
+    personality_fit: { '创意': 0.8, '探索': 0.8, '执行': 0.7, '协作': 0.7 },
+    preference: { city: '深圳', workStyle: '坐班', salary_range: '25K-45K' },
+    category: '技术',
+    salary_range: '25K-45K',
+  },
+  {
+    title: '游戏策划',
+    company: '腾讯',
+    description: '负责腾讯游戏产品的核心玩法设计、数值体系搭建和关卡设计，通过数据分析和用户反馈持续调优游戏体验。',
+    skills_required: { '游戏设计': 0.9, '数值设计': 0.7, '数据分析': 0.6, '文案撰写': 0.6, '用户研究': 0.5 },
+    personality_fit: { '创意': 0.9, '探索': 0.8, '沟通': 0.7, '逻辑': 0.7 },
+    preference: { city: '深圳', workStyle: '坐班', salary_range: '18K-35K' },
+    category: '产品',
+    salary_range: '18K-35K',
+  },
+  {
+    title: '云计算架构师',
+    company: '腾讯',
+    description: '负责腾讯云行业解决方案架构设计，为大客户提供上云迁移、混合云部署、微服务改造等技术方案，推动云原生架构落地。',
+    skills_required: { '云架构': 0.9, 'Kubernetes': 0.7, '微服务': 0.8, 'Linux': 0.7, '网络': 0.6 },
+    personality_fit: { '逻辑': 0.9, '沟通': 0.8, '决策': 0.8, '探索': 0.7 },
+    preference: { city: '深圳', workStyle: '混合', salary_range: '30K-55K' },
+    category: '技术',
+    salary_range: '30K-55K',
+  },
+  {
+    title: '产品经理（微信事业群）',
+    company: '腾讯',
+    description: '负责微信生态相关产品的规划与迭代，包括小程序平台、支付、搜一搜等核心功能，洞察用户需求推动产品创新。',
+    skills_required: { '需求分析': 0.9, '数据驱动': 0.8, '用户研究': 0.7, '项目管理': 0.6, '原型设计': 0.5 },
+    personality_fit: { '沟通': 0.9, '探索': 0.9, '决策': 0.8, '执行': 0.7 },
+    preference: { city: '广州', workStyle: '坐班', salary_range: '22K-40K' },
+    category: '产品',
+    salary_range: '22K-40K',
+  },
+  {
+    title: 'AI算法工程师',
+    company: '腾讯',
+    description: '负责腾讯AI Lab及各业务线大模型/NLP/CV算法研发，推动AI在搜索推荐、内容理解、智能对话等场景的落地应用。',
+    skills_required: { 'Python': 0.9, '深度学习': 0.9, 'NLP': 0.7, '数学建模': 0.8, 'PyTorch': 0.8 },
+    personality_fit: { '逻辑': 0.9, '探索': 0.9, '细致': 0.8, '独立': 0.7 },
+    preference: { city: '深圳', workStyle: '坐班', salary_range: '30K-55K' },
+    category: '技术',
+    salary_range: '30K-55K',
+  },
+  {
+    title: '安全技术工程师',
+    company: '腾讯',
+    description: '负责腾讯安全实验室的漏洞挖掘与攻防研究，守护腾讯产品与亿万用户信息安全，参与安全应急响应与威胁情报分析。',
+    skills_required: { '网络安全': 0.9, '逆向工程': 0.7, 'Python': 0.7, 'Linux': 0.7, '渗透测试': 0.8 },
+    personality_fit: { '逻辑': 0.9, '探索': 0.9, '细致': 0.9, '独立': 0.8 },
+    preference: { city: '深圳', workStyle: '坐班', salary_range: '25K-45K' },
+    category: '技术',
+    salary_range: '25K-45K',
+  },
+  {
+    title: '交互设计师',
+    company: '腾讯',
+    description: '负责腾讯旗下产品的交互设计，通过用户研究和可用性测试优化操作流程和信息架构，打造流畅易用的产品体验。',
+    skills_required: { '交互设计': 0.9, 'Figma': 0.8, '用户研究': 0.7, '原型设计': 0.7, '设计系统': 0.5 },
+    personality_fit: { '创意': 0.8, '细致': 0.9, '协作': 0.8, '探索': 0.7 },
+    preference: { city: '深圳', workStyle: '混合', salary_range: '18K-30K' },
+    category: '设计',
+    salary_range: '18K-30K',
+  },
+  {
+    title: '内容运营（腾讯视频）',
+    company: '腾讯',
+    description: '负责腾讯视频内容运营策略制定与执行，包括影视剧推荐、内容专题策划、用户增长活动等，提升平台用户活跃与留存。',
+    skills_required: { '内容策划': 0.9, '数据分析': 0.6, '文案撰写': 0.8, '活动策划': 0.7, '社群运营': 0.5 },
+    personality_fit: { '创意': 0.9, '沟通': 0.8, '执行': 0.7, '探索': 0.8 },
+    preference: { city: '深圳', workStyle: '混合', salary_range: '12K-22K' },
+    category: '运营',
+    salary_range: '12K-22K',
+  },
+  {
+    title: '测试开发工程师',
+    company: '腾讯',
+    description: '负责腾讯核心产品的质量保障工作，包括自动化测试框架开发、性能测试、持续集成流水线建设，确保产品质量与交付效率。',
+    skills_required: { 'Python': 0.7, '自动化测试': 0.8, 'Linux': 0.6, 'CI/CD': 0.6, '接口测试': 0.7 },
+    personality_fit: { '细致': 0.9, '逻辑': 0.8, '执行': 0.8, '协作': 0.7 },
+    preference: { city: '深圳', workStyle: '坐班', salary_range: '18K-32K' },
+    category: '技术',
+    salary_range: '18K-32K',
+  },
+  {
+    title: '商业分析师',
+    company: '腾讯',
+    description: '负责腾讯广告及商业化业务的数据分析与策略研究，通过商业洞察驱动营收增长，为业务决策提供数据支撑。',
+    skills_required: { '数据分析': 0.9, 'SQL': 0.8, '商业洞察': 0.7, 'Excel': 0.7, 'Python': 0.5 },
+    personality_fit: { '逻辑': 0.9, '沟通': 0.8, '决策': 0.8, '细致': 0.7 },
+    preference: { city: '深圳', workStyle: '坐班', salary_range: '20K-35K' },
+    category: '数据',
     salary_range: '20K-35K',
   },
   {
@@ -104,22 +214,29 @@ const SEED_JOBS = [
   },
 ];
 
-export async function POST() {
+export async function POST(request: Request) {
   try {
     const client = getSupabaseClient();
+    const body = await request.json().catch(() => ({}));
+    const forceReset = body.force === true;
 
-    // Check if data already exists
-    const { data: existing } = await client
-      .from('job_profiles')
-      .select('id')
-      .limit(1);
+    if (forceReset) {
+      // Delete all existing data and re-seed
+      await client.from('job_profiles').delete().neq('id', '00000000-0000-0000-0000-000000000000');
+    } else {
+      // Check if data already exists
+      const { data: existing } = await client
+        .from('job_profiles')
+        .select('id')
+        .limit(1);
 
-    if (existing && existing.length > 0) {
-      return NextResponse.json({
-        success: true,
-        message: '岗位数据已存在，跳过初始化',
-        count: existing.length,
-      });
+      if (existing && existing.length > 0) {
+        return NextResponse.json({
+          success: true,
+          message: '岗位数据已存在，跳过初始化（传 force: true 可强制重置）',
+          count: existing.length,
+        });
+      }
     }
 
     // Insert seed data
