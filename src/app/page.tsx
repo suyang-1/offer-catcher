@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion, type Variants } from 'framer-motion';
-import { Target, Briefcase, BarChart3, Sliders, ArrowRight, Sparkles, FileText } from 'lucide-react';
+import { Target, Briefcase, BarChart3, Sliders, ArrowRight, Sparkles, FileText, MessageSquare } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Header } from '@/components/header';
@@ -48,6 +48,22 @@ const features = [
     href: '/simulator',
     color: 'text-chart-4',
     bg: 'bg-chart-4/10',
+  },
+  {
+    icon: MessageSquare,
+    title: 'HR模拟面试',
+    description: '与AI面试官对话，模拟真实面试场景，获得专业反馈和评分',
+    href: '/interview',
+    color: 'text-chart-5',
+    bg: 'bg-chart-5/10',
+  },
+  {
+    icon: Sparkles,
+    title: '职业规划导师',
+    description: '与AI导师对话，发现职业兴趣，制定可执行的职业规划',
+    href: '/mentor',
+    color: 'text-primary',
+    bg: 'bg-primary/10',
   },
 ];
 
@@ -122,6 +138,7 @@ export default function HomePage() {
                   alt="鹅滴offer 吉祥物"
                   width={280}
                   height={340}
+                  style={{ width: 'auto', height: 'auto' }}
                   className="relative drop-shadow-2xl"
                   priority
                 />
@@ -165,11 +182,12 @@ export default function HomePage() {
           <h2 className="mb-12 text-center text-2xl font-semibold tracking-tight">
             工作流程
           </h2>
-          <div className="grid gap-8 sm:grid-cols-3">
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { step: '01', title: '构建画像', desc: '添加你的技能、性格维度和求职偏好' },
+              { step: '01', title: '构建画像', desc: '上传简历或手动添加技能、性格和偏好' },
               { step: '02', title: '智能匹配', desc: '算法计算你与每个岗位的匹配程度' },
-              { step: '03', title: '优化提升', desc: '根据差距分析，找到最有效的提升路径' },
+              { step: '03', title: '模拟面试', desc: '与AI面试官对话，锻炼面试技巧' },
+              { step: '04', title: '规划提升', desc: '导师帮你发现兴趣，制定成长路径' },
             ].map((s) => (
               <div key={s.step} className="text-center">
                 <div className="mb-3 inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 font-mono text-lg font-bold text-primary">

@@ -180,6 +180,7 @@ export default function SimulatorPage() {
               alt="鹅滴offer"
               width={120}
               height={146}
+              style={{ width: 'auto', height: 'auto' }}
               className="mx-auto mb-4"
             />
             <h2 className="mb-2 text-lg font-semibold">请先构建用户画像</h2>

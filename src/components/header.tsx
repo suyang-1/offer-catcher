@@ -13,6 +13,8 @@ const navLinks = [
   { href: '/jobs', label: '岗位浏览' },
   { href: '/result', label: '匹配结果' },
   { href: '/simulator', label: '模拟优化' },
+  { href: '/interview', label: '模拟面试' },
+  { href: '/mentor', label: '职业导师' },
 ];
 
 export function Header() {

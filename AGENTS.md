@@ -2,7 +2,7 @@
 
 ## 项目概述
 
-鹅滴offer是一个智能求职匹配平台，通过结构化建模用户能力与岗位需求，结合匹配算法与交互设计，实现可解释、可优化的求职决策。
+鹅滴offer是一个智能求职匹配平台，通过结构化建模用户能力与岗位需求，结合匹配算法与交互设计，实现可解释、可优化的求职决策。同时集成AI面试模拟和职业规划导师功能，提供全方位求职支持。
 
 ## 技术栈
 
@@ -15,6 +15,7 @@
 - **Animation**: Framer Motion
 - **Charts**: Progress bars (shadcn/ui Progress)
 - **Database**: Supabase (PostgreSQL)
+- **AI**: coze-coding-dev-sdk (LLM/FetchUrl/S3Storage)
 
 ## 目录结构
 
@@ -28,13 +29,22 @@
 │   │   ├── jobs/page.tsx         # 岗位浏览页
 │   │   ├── result/page.tsx       # 匹配结果页
 │   │   ├── simulator/page.tsx    # 模拟优化页
+│   │   ├── resume/page.tsx       # 简历分析页
+│   │   ├── interview/page.tsx    # HR模拟面试页
+│   │   ├── mentor/page.tsx       # 职业规划导师页
 │   │   └── api/
 │   │       ├── jobs/route.ts     # GET /api/jobs
 │   │       ├── user/route.ts     # POST /api/user
 │   │       ├── match/route.ts    # POST /api/match
-│   │       └── seed/route.ts     # POST /api/seed
+│   │       ├── seed/route.ts     # POST /api/seed
+│   │       ├── resume/route.ts   # POST /api/resume
+│   │       ├── interview/route.ts # POST /api/interview
+│   │       ├── mentor/route.ts   # POST /api/mentor
+│   │       └── smart-tags/route.ts # POST /api/smart-tags
 │   ├── components/
 │   │   ├── ui/                   # Shadcn UI 组件库
+│   │   ├── header.tsx            # 共享导航栏
+│   │   ├── confetti.tsx          # 撒花动画组件
 │   │   └── hydration-guard.tsx   # SSR/Client 水合保护
 │   ├── lib/
 │   │   ├── store.ts              # Zustand 全局状态
@@ -53,6 +63,10 @@
 | `/api/user` | POST | 创建用户画像 |
 | `/api/match` | POST | 计算匹配结果 |
 | `/api/seed` | POST | 初始化岗位种子数据 |
+| `/api/resume` | POST | AI简历分析（LLM） |
+| `/api/smart-tags` | POST | AI智能打标签（LLM） |
+| `/api/interview` | POST | HR模拟面试（LLM流式） |
+| `/api/mentor` | POST | 职业规划导师对话（LLM流式） |
 
 ## 匹配算法
 

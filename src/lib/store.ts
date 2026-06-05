@@ -20,6 +20,7 @@ export interface PreferenceItem {
   salaryMin: number;
   salaryRange: string; // e.g. "15K-25K"
   industry: string;
+  companySize: string; // e.g. '初创(1-50人)' | '中小型(50-500人)' | '中大型(500-5000人)' | '大型(5000人+)'
 }
 
 // 岗位信息
@@ -94,6 +95,7 @@ const defaultPreference: PreferenceItem = {
   salaryMin: 0,
   salaryRange: '',
   industry: '',
+  companySize: '',
 };
 
 export const useAppStore = create<AppState>()(
