@@ -2,7 +2,8 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Send, RotateCcw, Loader2, Sparkles, Compass, Lightbulb, Target, BookOpen } from 'lucide-react';
+import { Send, RotateCcw, Sparkles, Compass, Lightbulb, Target, BookOpen } from 'lucide-react';
+import { PenguinLoader } from '@/components/penguin-loader';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -197,16 +198,8 @@ export default function MentorPage() {
               animate={{ opacity: 1 }}
               className="flex justify-start"
             >
-              <div className="rounded-2xl bg-muted px-4 py-3">
-                <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <motion.div
-                    animate={{ rotate: 360 }}
-                    transition={{ repeat: Infinity, duration: 1, ease: 'linear' }}
-                  >
-                    🐧
-                  </motion.div>
-                  小鹅正在思考...
-                </div>
+              <div className="rounded-2xl bg-muted px-5 py-3">
+                <PenguinLoader context="mentor" inline />
               </div>
             </motion.div>
           )}

@@ -2,7 +2,8 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MessageSquare, Send, Briefcase, Building2, ChevronRight, Loader2, Star, RotateCcw, ArrowRight, Mic, MicOff } from 'lucide-react';
+import { MessageSquare, Send, Briefcase, Building2, ChevronRight, Star, RotateCcw, ArrowRight, Mic, MicOff } from 'lucide-react';
+import { PenguinLoader } from '@/components/penguin-loader';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -392,11 +393,8 @@ export default function InterviewPage() {
               animate={{ opacity: 1 }}
               className="flex justify-start"
             >
-              <div className="rounded-2xl bg-muted px-4 py-3">
-                <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                  思考中...
-                </div>
+              <div className="rounded-2xl bg-muted px-5 py-3">
+                <PenguinLoader context="interview" inline />
               </div>
             </motion.div>
           )}

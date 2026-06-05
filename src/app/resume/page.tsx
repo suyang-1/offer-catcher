@@ -11,13 +11,13 @@ import {
   CheckCircle2,
   AlertTriangle,
   Lightbulb,
-  Loader2,
   X,
   User,
   Briefcase,
   MapPin,
   PenLine,
 } from "lucide-react";
+import { PenguinLoader } from "@/components/penguin-loader";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -312,10 +312,7 @@ export default function ResumePage() {
                         >
                           {isUploading ? (
                             <div className="flex flex-col items-center gap-3">
-                              <Loader2 className="h-10 w-10 text-primary animate-spin" />
-                              <p className="text-sm text-muted-foreground">
-                                正在上传文件...
-                              </p>
+                              <PenguinLoader context="resume" size="sm" inline />
                             </div>
                           ) : uploadedFile ? (
                             <div className="flex flex-col items-center gap-3">
@@ -403,7 +400,7 @@ export default function ResumePage() {
                   >
                     {isAnalyzing ? (
                       <>
-                        <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                        <Sparkles className="h-4 w-4 mr-2 animate-pulse" />
                         AI 正在分析简历...
                       </>
                     ) : (
@@ -415,30 +412,14 @@ export default function ResumePage() {
                   </Button>
                 </div>
 
-                {/* Analyzing Animation */}
+                {/* Penguin Encouragement Loader */}
                 {isAnalyzing && (
                   <motion.div
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
-                    className="mt-8 text-center"
+                    className="mt-8"
                   >
-                    <div className="inline-flex items-center gap-2 text-sm text-muted-foreground">
-                      <div className="flex gap-1">
-                        <span
-                          className="w-2 h-2 rounded-full bg-primary animate-bounce"
-                          style={{ animationDelay: "0ms" }}
-                        />
-                        <span
-                          className="w-2 h-2 rounded-full bg-primary animate-bounce"
-                          style={{ animationDelay: "150ms" }}
-                        />
-                        <span
-                          className="w-2 h-2 rounded-full bg-primary animate-bounce"
-                          style={{ animationDelay: "300ms" }}
-                        />
-                      </div>
-                      正在提取技能、分析性格、生成优化建议...
-                    </div>
+                    <PenguinLoader context="resume" />
                   </motion.div>
                 )}
               </motion.div>

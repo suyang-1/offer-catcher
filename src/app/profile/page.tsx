@@ -3,8 +3,9 @@
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Plus, X, ArrowRight, Sparkles, User, Brain, Settings, Wand2, Loader2 } from 'lucide-react';
+import { Plus, X, ArrowRight, Sparkles, User, Brain, Settings, Wand2 } from 'lucide-react';
 import { Confetti } from '@/components/confetti';
+import { PenguinLoader } from '@/components/penguin-loader';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -273,7 +274,7 @@ export default function ProfilePage() {
                     disabled={smartLoading || !smartInput.trim()}
                     className="shrink-0 self-end gap-2"
                   >
-                    {smartLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Wand2 className="h-4 w-4" />}
+                    {smartLoading ? <PenguinLoader context="smart-tags" size="sm" inline /> : <Wand2 className="h-4 w-4" />}
                     智能推荐
                   </Button>
                 </div>
