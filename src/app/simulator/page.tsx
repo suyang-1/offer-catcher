@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
+import Image from 'next/image';
 import { ArrowLeft, ArrowRight, Plus, X, RotateCcw, Zap, TrendingUp, Target } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -178,7 +179,13 @@ export default function SimulatorPage() {
       <div className="min-h-screen bg-background flex items-center justify-center">
         <Card className="max-w-md">
           <CardContent className="py-12 text-center">
-            <Target className="mx-auto mb-4 h-12 w-12 text-muted-foreground" />
+            <Image
+              src="/mascot.png"
+              alt="鹅滴offer"
+              width={120}
+              height={146}
+              className="mx-auto mb-4"
+            />
             <h2 className="mb-2 text-lg font-semibold">请先构建用户画像</h2>
             <p className="mb-6 text-sm text-muted-foreground">
               你需要先添加技能和偏好信息，才能进行模拟优化
