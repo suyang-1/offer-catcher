@@ -86,10 +86,10 @@ export default function JobsPage() {
     });
 
   const getScoreColor = (score: number): string => {
-    if (score >= 80) return 'text-green-600';
+    if (score >= 80) return 'text-chart-2';
     if (score >= 60) return 'text-primary';
-    if (score >= 40) return 'text-amber-600';
-    return 'text-red-500';
+    if (score >= 40) return 'text-chart-4';
+    return 'text-destructive';
   };
 
   const getScoreLabel = (score: number): string => {
@@ -103,15 +103,7 @@ export default function JobsPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <Header
-        rightAction={
-          <Link href={hasProfile ? '/result' : '/profile'}>
-            <Button className="gap-2" disabled={false}>
-              {hasProfile ? '查看匹配结果' : '先构建画像'} <ArrowRight className="h-4 w-4" />
-            </Button>
-          </Link>
-        }
-      />
+      <Header />
 
       <main className="mx-auto max-w-6xl px-6 py-8">
         <motion.div
@@ -126,8 +118,15 @@ export default function JobsPage() {
                 浏览结构化岗位数据，点击卡片查看详情与匹配分析
               </p>
             </div>
-            <div className="text-sm text-muted-foreground">
-              共 {filteredJobs.length} 个岗位
+            <div className="flex items-center gap-3">
+              <span className="text-sm text-muted-foreground">
+                共 {filteredJobs.length} 个岗位
+              </span>
+              <Link href={hasProfile ? '/result' : '/profile'}>
+                <Button className="gap-2">
+                  {hasProfile ? '查看匹配结果' : '先构建画像'} <ArrowRight className="h-4 w-4" />
+                </Button>
+              </Link>
             </div>
           </div>
 
@@ -344,7 +343,7 @@ export default function JobsPage() {
                           <ul className="space-y-1">
                             {gaps.slice(0, 5).map((gap, i) => (
                               <li key={i} className="text-sm text-muted-foreground flex items-start gap-2">
-                                <span className="text-amber-500 mt-0.5 shrink-0">•</span>
+                                <span className="text-chart-4 mt-0.5 shrink-0">•</span>
                                 {gap}
                               </li>
                             ))}
@@ -368,13 +367,13 @@ export default function JobsPage() {
                             <span className="flex items-center gap-1.5">
                               {skill}
                               {meetsRequirement && (
-                                <span className="text-xs text-green-600">✓ 达标</span>
+                                <span className="text-xs text-chart-2">✓ 达标</span>
                               )}
                               {userLevel !== undefined && !meetsRequirement && (
-                                <span className="text-xs text-amber-600">需提升</span>
+                                <span className="text-xs text-chart-4">需提升</span>
                               )}
                               {userLevel === undefined && hasProfile && (
-                                <span className="text-xs text-red-500">缺少</span>
+                                <span className="text-xs text-destructive">缺少</span>
                               )}
                             </span>
                             <span className="font-mono text-xs text-muted-foreground">

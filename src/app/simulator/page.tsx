@@ -162,10 +162,10 @@ export default function SimulatorPage() {
   }, [selectedJob, simSkills]);
 
   const getScoreColor = (score: number): string => {
-    if (score >= 80) return 'text-green-600';
+    if (score >= 80) return 'text-chart-2';
     if (score >= 60) return 'text-primary';
-    if (score >= 40) return 'text-amber-600';
-    return 'text-red-500';
+    if (score >= 40) return 'text-chart-4';
+    return 'text-destructive';
   };
 
   const hasProfile = skills.length > 0;
@@ -199,22 +199,7 @@ export default function SimulatorPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <Header
-        rightAction={
-          <div className="flex items-center gap-2">
-            <Button variant="outline" size="sm" onClick={resetSimulation} className="gap-1.5">
-              <RotateCcw className="h-3.5 w-3.5" />
-              重置
-            </Button>
-            <Link href="/result">
-              <Button variant="outline" size="sm" className="gap-1.5">
-                <ArrowLeft className="h-3.5 w-3.5" />
-                匹配结果
-              </Button>
-            </Link>
-          </div>
-        }
-      />
+      <Header />
 
       <main className="mx-auto max-w-6xl px-6 py-8">
         <motion.div
@@ -222,7 +207,21 @@ export default function SimulatorPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
         >
-          <h1 className="mb-2 text-2xl font-bold tracking-tight">模拟优化</h1>
+          <div className="flex items-center justify-between mb-2">
+            <h1 className="text-2xl font-bold tracking-tight">模拟优化</h1>
+            <div className="flex items-center gap-2">
+              <Button variant="outline" size="sm" onClick={resetSimulation} className="gap-1.5">
+                <RotateCcw className="h-3.5 w-3.5" />
+                重置
+              </Button>
+              <Link href="/result">
+                <Button variant="outline" size="sm" className="gap-1.5">
+                  <ArrowLeft className="h-3.5 w-3.5" />
+                  匹配结果
+                </Button>
+              </Link>
+            </div>
+          </div>
           <p className="mb-6 text-muted-foreground">
             调整你的技能参数，实时观察匹配度变化，找到最优提升路径
           </p>
@@ -364,7 +363,7 @@ export default function SimulatorPage() {
                                   </Badge>
                                 )}
                                 {hasChanged && isOriginal && (
-                                  <Badge className="text-[10px] px-1 py-0 bg-amber-100 text-amber-700 border-0">
+                                  <Badge className="text-[10px] px-1 py-0 bg-chart-4/15 text-chart-4 border-0">
                                     已修改
                                   </Badge>
                                 )}
@@ -512,14 +511,14 @@ export default function SimulatorPage() {
                   <CardContent>
                     {simGaps.length === 0 ? (
                       <div className="text-center py-4">
-                        <div className="text-green-600 text-sm font-medium">所有技能要求已满足</div>
+                        <div className="text-chart-2 text-sm font-medium">所有技能要求已满足</div>
                         <div className="text-xs text-muted-foreground mt-1">可以考虑进一步提升熟练度</div>
                       </div>
                     ) : (
                       <ul className="space-y-1.5">
                         {simGaps.map((gap, i) => (
                           <li key={i} className="text-sm text-muted-foreground flex items-start gap-2">
-                            <span className="text-amber-500 mt-0.5 shrink-0">•</span>
+                            <span className="text-chart-4 mt-0.5 shrink-0">•</span>
                             {gap}
                           </li>
                         ))}

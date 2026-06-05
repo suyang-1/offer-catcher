@@ -84,15 +84,7 @@ export default function ProfilePage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <Header
-        rightAction={
-          <Link href={hasMinData ? '/jobs' : '#'}>
-            <Button disabled={!hasMinData} className="gap-2">
-              浏览岗位 <ArrowRight className="h-4 w-4" />
-            </Button>
-          </Link>
-        }
-      />
+      <Header />
 
       <main className="mx-auto max-w-4xl px-6 py-8">
         <motion.div
@@ -107,9 +99,16 @@ export default function ProfilePage() {
                 添加你的技能和熟练度，定义性格维度，设定求职偏好
               </p>
             </div>
-            <div className="hidden sm:flex items-center gap-2 rounded-lg border border-border/60 bg-muted/30 px-3 py-2">
-              <span className="text-xs text-muted-foreground">完成度</span>
-              <span className="font-mono text-sm font-bold text-primary">{completeness}%</span>
+            <div className="hidden sm:flex items-center gap-3">
+              <div className="flex items-center gap-2 rounded-lg border border-border/60 bg-muted/30 px-3 py-2">
+                <span className="text-xs text-muted-foreground">完成度</span>
+                <span className="font-mono text-sm font-bold text-primary">{completeness}%</span>
+              </div>
+              <Link href={hasMinData ? '/jobs' : '#'}>
+                <Button disabled={!hasMinData} className="gap-2">
+                  浏览岗位 <ArrowRight className="h-4 w-4" />
+                </Button>
+              </Link>
             </div>
           </div>
 

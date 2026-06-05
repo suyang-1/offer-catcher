@@ -88,10 +88,10 @@ export default function ResultPage() {
   const hasProfile = skills.length > 0;
 
   const getScoreColor = (score: number): string => {
-    if (score >= 80) return 'text-green-600';
+    if (score >= 80) return 'text-chart-2';
     if (score >= 60) return 'text-primary';
-    if (score >= 40) return 'text-amber-600';
-    return 'text-red-500';
+    if (score >= 40) return 'text-chart-4';
+    return 'text-destructive';
   };
 
   const getScoreLabel = (score: number): string => {
@@ -102,10 +102,10 @@ export default function ResultPage() {
   };
 
   const getProgressClass = (score: number): string => {
-    if (score >= 80) return '[&>div]:bg-green-600';
+    if (score >= 80) return '[&>div]:bg-chart-2';
     if (score >= 60) return '[&>div]:bg-primary';
-    if (score >= 40) return '[&>div]:bg-amber-500';
-    return '[&>div]:bg-red-500';
+    if (score >= 40) return '[&>div]:bg-chart-4';
+    return '[&>div]:bg-destructive';
   };
 
   // Stats
@@ -144,15 +144,7 @@ export default function ResultPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <Header
-        rightAction={
-          <Link href="/simulator">
-            <Button className="gap-2">
-              模拟优化 <ArrowRight className="h-4 w-4" />
-            </Button>
-          </Link>
-        }
-      />
+      <Header />
 
       <main className="mx-auto max-w-5xl px-6 py-8">
         <motion.div
@@ -160,7 +152,14 @@ export default function ResultPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
         >
-          <h1 className="mb-2 text-2xl font-bold tracking-tight">匹配结果</h1>
+          <div className="flex items-center justify-between mb-2">
+            <h1 className="text-2xl font-bold tracking-tight">匹配结果</h1>
+            <Link href="/simulator">
+              <Button className="gap-2">
+                模拟优化 <ArrowRight className="h-4 w-4" />
+              </Button>
+            </Link>
+          </div>
           <p className="mb-6 text-muted-foreground">
             基于你的能力画像，以下是最匹配的岗位排名
           </p>
@@ -285,7 +284,7 @@ export default function ResultPage() {
                             {!isExpanded && result.gaps.length > 0 && (
                               <div className="flex flex-wrap gap-1.5">
                                 {result.gaps.slice(0, 2).map((gap, i) => (
-                                  <Badge key={i} variant="outline" className="text-xs text-amber-600 border-amber-200">
+                                  <Badge key={i} variant="outline" className="text-xs text-chart-4 border-chart-4/30">
                                     {gap}
                                   </Badge>
                                 ))}
@@ -320,12 +319,12 @@ export default function ResultPage() {
                             {result.gaps.length > 0 && (
                               <div className="mb-4">
                                 <div className="flex items-center gap-1 mb-2">
-                                  <AlertTriangle className="h-3.5 w-3.5 text-amber-500" />
+                                  <AlertTriangle className="h-3.5 w-3.5 text-chart-4" />
                                   <span className="text-sm font-medium">差距分析</span>
                                 </div>
                                 <div className="flex flex-wrap gap-1.5">
                                   {result.gaps.map((gap, i) => (
-                                    <Badge key={i} variant="outline" className="text-xs text-amber-600 border-amber-200">
+                                    <Badge key={i} variant="outline" className="text-xs text-chart-4 border-chart-4/30">
                                       {gap}
                                     </Badge>
                                   ))}

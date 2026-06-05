@@ -6,6 +6,7 @@ import { motion, type Variants } from 'framer-motion';
 import { Target, Briefcase, BarChart3, Sliders, ArrowRight, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Header } from '@/components/header';
 
 const features = [
   {
@@ -58,31 +59,7 @@ const item: Variants = {
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="border-b border-border/60">
-        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-6">
-          <Link href="/" className="flex items-center gap-2.5">
-            <Image
-              src="/logo.png"
-              alt="鹅滴offer"
-              width={32}
-              height={32}
-              className="rounded-lg"
-              priority
-            />
-            <span className="text-lg font-semibold tracking-tight">鹅滴offer</span>
-          </Link>
-          <nav className="hidden items-center gap-1 sm:flex">
-            {features.map((f) => (
-              <Link key={f.href} href={f.href}>
-                <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground">
-                  {f.title}
-                </Button>
-              </Link>
-            ))}
-          </nav>
-        </div>
-      </header>
+      <Header />
 
       {/* Hero */}
       <section className="relative overflow-hidden">
