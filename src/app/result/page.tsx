@@ -19,9 +19,6 @@ export default function ResultPage() {
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const { skills, personality, preference, setMatchResults, matchResults } = useAppStore();
 
-  const userSkills = Object.fromEntries(skills.map((s) => [s.name, s.level]));
-  const userPersonality = Object.fromEntries(personality.map((p) => [p.name, p.level]));
-
   const fetchJobs = useCallback(async () => {
     try {
       const res = await fetch('/api/jobs');
@@ -49,6 +46,9 @@ export default function ResultPage() {
 
   // Calculate match results when jobs are loaded
   useEffect(() => {
+    const userSkills = Object.fromEntries(skills.map((s) => [s.name, s.level]));
+    const userPersonality = Object.fromEntries(personality.map((p) => [p.name, p.level]));
+
     if (jobs.length === 0 || Object.keys(userSkills).length === 0) return;
 
     const results: MatchResult[] = jobs.map((job) => {
@@ -83,7 +83,7 @@ export default function ResultPage() {
 
     results.sort((a, b) => b.score - a.score);
     setMatchResults(results);
-  }, [jobs, userSkills, userPersonality, preference, setMatchResults]);
+  }, [jobs, skills, personality, preference, setMatchResults]);
 
   const hasProfile = skills.length > 0;
 

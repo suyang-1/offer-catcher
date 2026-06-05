@@ -1,13 +1,13 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { Search, MapPin, Building2, ArrowRight, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Progress } from '@/components/ui/progress';
 import { Header } from '@/components/header';
 import { useAppStore, JobProfile } from '@/lib/store';
@@ -25,8 +25,8 @@ export default function JobsPage() {
   const [sortBy, setSortBy] = useState<'default' | 'match'>('default');
   const { skills, personality, preference } = useAppStore();
 
-  const userSkills = Object.fromEntries(skills.map((s) => [s.name, s.level]));
-  const userPersonality = Object.fromEntries(personality.map((p) => [p.name, p.level]));
+  const userSkills = useMemo(() => Object.fromEntries(skills.map((s) => [s.name, s.level])), [skills]);
+  const userPersonality = useMemo(() => Object.fromEntries(personality.map((p) => [p.name, p.level])), [personality]);
 
   const fetchJobs = useCallback(async () => {
     try {
@@ -294,6 +294,7 @@ export default function JobsPage() {
             <>
               <DialogHeader>
                 <DialogTitle className="text-xl">{selectedJob.title}</DialogTitle>
+                <DialogDescription className="sr-only">{selectedJob.company} - {selectedJob.title}岗位详情</DialogDescription>
               </DialogHeader>
               <div className="space-y-5">
                 <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">

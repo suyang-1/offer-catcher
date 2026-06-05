@@ -33,6 +33,9 @@ export default function SimulatorPage() {
 
   const { skills, personality, preference } = useAppStore();
 
+  const userSkills = useMemo(() => Object.fromEntries(skills.map((s) => [s.name, s.level])), [skills]);
+  const userPersonality = useMemo(() => Object.fromEntries(personality.map((p) => [p.name, p.level])), [personality]);
+
   const fetchJobs = useCallback(async () => {
     try {
       const res = await fetch('/api/jobs');
@@ -66,31 +69,24 @@ export default function SimulatorPage() {
 
   // Auto-select top match job
   useEffect(() => {
-    if (jobs.length > 0 && !selectedJobId) {
-      const userSkills = Object.fromEntries(skills.map((s) => [s.name, s.level]));
-      const userPersonality = Object.fromEntries(personality.map((p) => [p.name, p.level]));
-      if (Object.keys(userSkills).length > 0) {
-        let bestJob = jobs[0];
-        let bestScore = 0;
-        jobs.forEach((job) => {
-          const result = calculateMatch(userSkills, userPersonality, preference, job.skills_required, job.personality_fit, job.preference);
-          if (result.score > bestScore) {
-            bestScore = result.score;
-            bestJob = job;
-          }
-        });
-        setSelectedJobId(bestJob.id);
-      }
+    if (jobs.length > 0 && !selectedJobId && Object.keys(userSkills).length > 0) {
+      let bestJob = jobs[0];
+      let bestScore = 0;
+      jobs.forEach((job) => {
+        const result = calculateMatch(userSkills, userPersonality, preference, job.skills_required, job.personality_fit, job.preference);
+        if (result.score > bestScore) {
+          bestScore = result.score;
+          bestJob = job;
+        }
+      });
+      setSelectedJobId(bestJob.id);
     }
-  }, [jobs, skills, personality, preference, selectedJobId]);
+  }, [jobs, userSkills, userPersonality, preference, selectedJobId]);
 
   const selectedJob = jobs.find((j) => j.id === selectedJobId);
 
-  const userSkills = Object.fromEntries(skills.map((s) => [s.name, s.level]));
-  const userPersonality = Object.fromEntries(personality.map((p) => [p.name, p.level]));
-
-  const simSkillsMap = Object.fromEntries(simSkills.map((s) => [s.name, s.level]));
-  const simPersonalityMap = Object.fromEntries(simPersonality.map((p) => [p.name, p.level]));
+  const simSkillsMap = useMemo(() => Object.fromEntries(simSkills.map((s) => [s.name, s.level])), [simSkills]);
+  const simPersonalityMap = useMemo(() => Object.fromEntries(simPersonality.map((p) => [p.name, p.level])), [simPersonality]);
 
   // Original match score
   const originalMatch = useMemo(() => {
