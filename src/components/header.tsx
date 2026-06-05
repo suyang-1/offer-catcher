@@ -8,6 +8,7 @@ import { useAppStore } from '@/lib/store';
 
 const navLinks = [
   { href: '/', label: '首页' },
+  { href: '/resume', label: '简历分析' },
   { href: '/profile', label: '画像构建' },
   { href: '/jobs', label: '岗位浏览' },
   { href: '/result', label: '匹配结果' },

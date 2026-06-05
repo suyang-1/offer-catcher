@@ -18,6 +18,7 @@ export interface PreferenceItem {
   city: string;
   workStyle: string; // '远程' | '混合' | '坐班' | '适中'
   salaryMin: number;
+  salaryRange: string; // e.g. "15K-25K"
   industry: string;
 }
 
@@ -91,6 +92,7 @@ const defaultPreference: PreferenceItem = {
   city: '',
   workStyle: '适中',
   salaryMin: 0,
+  salaryRange: '',
   industry: '',
 };
 

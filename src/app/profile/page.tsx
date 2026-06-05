@@ -100,6 +100,12 @@ export default function ProfilePage() {
               </p>
             </div>
             <div className="hidden sm:flex items-center gap-3">
+              <Link href="/resume">
+                <Button variant="outline" className="gap-2">
+                  <Sparkles className="h-4 w-4" />
+                  从简历导入
+                </Button>
+              </Link>
               <div className="flex items-center gap-2 rounded-lg border border-border/60 bg-muted/30 px-3 py-2">
                 <span className="text-xs text-muted-foreground">完成度</span>
                 <span className="font-mono text-sm font-bold text-primary">{completeness}%</span>

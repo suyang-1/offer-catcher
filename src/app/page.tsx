@@ -3,12 +3,20 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion, type Variants } from 'framer-motion';
-import { Target, Briefcase, BarChart3, Sliders, ArrowRight, Sparkles } from 'lucide-react';
+import { Target, Briefcase, BarChart3, Sliders, ArrowRight, Sparkles, FileText } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Header } from '@/components/header';
 
 const features = [
+  {
+    icon: FileText,
+    title: '简历分析',
+    description: 'AI智能解析简历，自动提取技能画像，提供专业简历优化建议',
+    href: '/resume',
+    color: 'text-chart-5',
+    bg: 'bg-chart-5/10',
+  },
   {
     icon: Target,
     title: '用户画像构建',
