@@ -189,7 +189,7 @@ export default function ResumePage() {
     const newSkills = Object.entries(analysisResult.skills || {}).map(
       ([name, level]) => ({
         name,
-        level: Math.round(level * 100),
+        level: Math.round(level * 100) / 100,
       })
     );
 
