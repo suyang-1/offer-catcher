@@ -18,20 +18,7 @@ const cycleNodes = [
   { icon: Sparkles, title: '职业导师', desc: '规划路径', href: '/mentor', gradient: 'from-chart-1 to-chart-1/60' },
 ];
 
-// 计算圆周上的位置 - 节点中心位于轨道上
-// 轨道直径450px → 半径225px，节点直径72px → 节点应在半径(225-36)=189px处让节点边缘贴轨道
-// 但为了视觉效果，节点中心位于轨道线内侧更美观
-const getNodePosition = (index: number, radius: number = 190) => {
-  const totalNodes = 7;
-  const angle = (index * 360 / totalNodes) - 90; // 从顶部开始顺时针
-  const radian = (angle * Math.PI) / 180;
-  const x = Math.cos(radian) * radius;
-  const y = Math.sin(radian) * radius;
-  return { x, y, angle };
-};
-
-// 轨道半径（用于箭头位置计算）
-const TRACK_RADIUS = 190;
+;
 
 export default function HomePage() {
   return (
@@ -138,43 +125,43 @@ export default function HomePage() {
             </p>
           </motion.div>
 
-          {/* Dynamic Cycle Flow Diagram */}
-          <div className="relative mx-auto max-w-4xl">
-            {/* Animated outer ring */}
-            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-              {/* Multiple rotating rings */}
+          {/* Dynamic Cycle Flow Diagram - 所有元素共享同一个中心点 */}
+          <div className="relative mx-auto h-[450px] w-[450px] max-w-[450px]">
+            {/* 轨道层 - 绝对定位在容器中心 */}
+            <div className="absolute inset-0 flex items-center justify-center">
+              {/* Rotating outer ring */}
               <motion.div
                 animate={{ rotate: 360 }}
                 transition={{ duration: 30, repeat: Infinity, ease: 'linear' }}
-                className="h-[450px] w-[450px] rounded-full border-2 border-dashed border-primary/15"
+                className="absolute h-full w-full rounded-full border-2 border-dashed border-primary/15"
               />
+              {/* Inner rotating ring */}
               <motion.div
                 animate={{ rotate: -360 }}
                 transition={{ duration: 45, repeat: Infinity, ease: 'linear' }}
-                className="absolute inset-4 rounded-full border border-dashed border-chart-2/10"
+                className="absolute h-[calc(100%-32px)] w-[calc(100%-32px)] rounded-full border border-dashed border-chart-2/10"
               />
-              {/* Glowing ring pulse */}
+              {/* Glowing pulse ring */}
               <motion.div
-                animate={{ scale: [1, 1.05, 1], opacity: [0.3, 0.5, 0.3] }}
+                animate={{ scale: [1, 1.03, 1], opacity: [0.3, 0.5, 0.3] }}
                 transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-                className="absolute inset-0 rounded-full border-2 border-primary/20"
+                className="absolute h-full w-full rounded-full border-2 border-primary/20"
               />
             </div>
 
-            {/* Central hub - Penguin mascot with breathing effect */}
+            {/* 中心企鹅 - 绝对定位在容器中心 */}
             <motion.div
               initial={{ opacity: 0, scale: 0.5 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20"
+              className="absolute inset-0 flex items-center justify-center z-20"
             >
               <motion.div
                 animate={{ scale: [1, 1.08, 1] }}
                 transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}
                 className="relative flex flex-col items-center"
               >
-                {/* Glow rings */}
                 <div className="absolute inset-0 h-32 w-32 rounded-full bg-gradient-radial from-primary/30 to-transparent blur-xl animate-pulse" style={{ animationDuration: '3s' }} />
                 <div className="relative h-28 w-28 rounded-full bg-gradient-to-br from-primary/25 via-chart-2/15 to-chart-3/10 ring-4 ring-primary/15 backdrop-blur-sm shadow-xl flex items-center justify-center">
                   <Image 
@@ -195,124 +182,140 @@ export default function HomePage() {
               </motion.div>
             </motion.div>
 
-            {/* Cycle nodes - evenly distributed ON the track */}
-            <div className="relative h-[450px] w-[450px] mx-auto">
-              {cycleNodes.map((node, i) => {
-                const { x, y, angle } = getNodePosition(i, TRACK_RADIUS);
-                return (
-                  <motion.div
-                    key={node.title}
-                    initial={{ opacity: 0, scale: 0 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.1 + 0.3, duration: 0.5, type: 'spring', stiffness: 100 }}
-                    className="absolute"
-                    style={{
-                      left: `calc(50% + ${x}px)`,
-                      top: `calc(50% + ${y}px)`,
-                      transform: 'translate(-50%, -50%)',
-                    }}
-                  >
-                    <Link href={node.href} className="group block">
-                      <motion.div
-                        whileHover={{ scale: 1.15 }}
-                        transition={{ type: 'spring', stiffness: 300 }}
-                        className="relative flex flex-col items-center text-center"
-                      >
-                        {/* Node glow pulse */}
-                        <motion.div
-                          animate={{ opacity: [0.2, 0.4, 0.2] }}
-                          transition={{ duration: 2, repeat: Infinity, delay: i * 0.2 }}
-                          className={`absolute inset-0 h-20 w-20 rounded-full bg-gradient-radial from-primary/40 to-transparent blur-md`}
-                        />
-                        {/* Node circle */}
-                        <div className={`relative h-[72px] w-[72px] rounded-full bg-gradient-to-br ${node.gradient} ring-3 ring-primary/30 shadow-lg transition-all duration-300 group-hover:ring-primary/50 group-hover:shadow-xl backdrop-blur-sm flex items-center justify-center`}>
-                          <node.icon className="h-7 w-7 text-white drop-shadow-sm transition-transform group-hover:scale-110" />
-                          {/* Step number badge */}
-                          <div className="absolute -top-1.5 -right-1.5 h-6 w-6 rounded-full bg-background border-2 border-primary text-xs font-bold text-primary flex items-center justify-center shadow-sm">
-                            {i + 1}
-                          </div>
-                        </div>
-                        {/* Label */}
-                        <div className="mt-2.5 max-w-[90px]">
-                          <p className="text-sm font-semibold">{node.title}</p>
-                          <p className="text-xs text-muted-foreground">{node.desc}</p>
-                        </div>
-                      </motion.div>
-                    </Link>
-                  </motion.div>
-                );
-              })}
-
-              {/* Animated flow arrows between nodes */}
-              {cycleNodes.map((_, i) => {
-                const nextI = (i + 1) % cycleNodes.length;
-                const { x: x1, y: y1 } = getNodePosition(i, TRACK_RADIUS);
-                const { x: x2, y: y2 } = getNodePosition(nextI, TRACK_RADIUS);
-                const midX = (x1 + x2) / 2;
-                const midY = (y1 + y2) / 2;
-                const arrowAngle = Math.atan2(y2 - y1, x2 - x1) * (180 / Math.PI);
-                
-                return (
-                  <motion.div
-                    key={`arrow-${i}`}
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.1 + 0.6 }}
-                    animate={{ scale: [1, 1.3, 1], opacity: [0.4, 0.7, 0.4] }}
-                    className="absolute"
-                    style={{
-                      left: `calc(50% + ${midX}px)`,
-                      top: `calc(50% + ${midY}px)`,
-                      transform: 'translate(-50%, -50%)',
-                    }}
-                  >
-                    <ArrowRight 
-                      className="h-5 w-5 text-primary/60"
-                      style={{ transform: `rotate(${arrowAngle}deg)` }}
-                    />
-                  </motion.div>
-                );
-              })}
-            </div>
-
-            {/* Cycle explanation */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 1.2, duration: 0.5 }}
-              className="mt-10 text-center"
-            >
-              <div className="inline-flex items-center gap-3 rounded-2xl border border-primary/20 bg-gradient-to-r from-primary/5 via-chart-2/5 to-chart-3/5 px-8 py-4 backdrop-blur-sm shadow-lg">
-                <motion.div 
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
-                  className="flex items-center justify-center"
+            {/* 节点层 - 绝对定位在容器中心，然后偏移到轨道上 */}
+            {/* 轨道半径 = 225px (450/2)，节点中心应位于轨道线上 */}
+            {cycleNodes.map((node, i) => {
+              const TRACK_RADIUS = 225; // 轨道半径 = 容器宽度的一半
+              const NODE_SIZE = 72; // 节点直径
+              // 节点中心位于轨道上，所以使用轨道半径减去半个节点尺寸让节点边缘贴轨道
+              // 或者直接用轨道半径让节点中心在轨道线上
+              const nodeRadius = TRACK_RADIUS - NODE_SIZE / 2; // 让节点边缘贴合轨道外缘
+              const angle = (i * 360 / 7) - 90; // 从顶部开始顺时针
+              const radian = (angle * Math.PI) / 180;
+              const x = Math.cos(radian) * nodeRadius;
+              const y = Math.sin(radian) * nodeRadius;
+              
+              return (
+                <motion.div
+                  key={node.title}
+                  initial={{ opacity: 0, scale: 0 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.1 + 0.3, duration: 0.5, type: 'spring', stiffness: 100 }}
+                  className="absolute inset-0 flex items-center justify-center"
+                  style={{
+                    transform: `translate(${x}px, ${y}px)`,
+                  }}
                 >
-                  <RefreshCw className="h-5 w-5 text-primary" />
+                  <Link href={node.href} className="group block">
+                    <motion.div
+                      whileHover={{ scale: 1.15 }}
+                      transition={{ type: 'spring', stiffness: 300 }}
+                      className="relative flex flex-col items-center text-center"
+                    >
+                      {/* Node glow */}
+                      <motion.div
+                        animate={{ opacity: [0.2, 0.4, 0.2] }}
+                        transition={{ duration: 2, repeat: Infinity, delay: i * 0.2 }}
+                        className="absolute h-20 w-20 rounded-full bg-gradient-radial from-primary/40 to-transparent blur-md"
+                      />
+                      {/* Node circle */}
+                      <div className={`relative h-[72px] w-[72px] rounded-full bg-gradient-to-br ${node.gradient} ring-3 ring-primary/30 shadow-lg transition-all duration-300 group-hover:ring-primary/50 group-hover:shadow-xl backdrop-blur-sm flex items-center justify-center`}>
+                        <node.icon className="h-7 w-7 text-white drop-shadow-sm transition-transform group-hover:scale-110" />
+                        {/* Step badge */}
+                        <div className="absolute -top-1.5 -right-1.5 h-6 w-6 rounded-full bg-background border-2 border-primary text-xs font-bold text-primary flex items-center justify-center shadow-sm">
+                          {i + 1}
+                        </div>
+                      </div>
+                      {/* Label */}
+                      <div className="mt-2.5 max-w-[90px]">
+                        <p className="text-sm font-semibold">{node.title}</p>
+                        <p className="text-xs text-muted-foreground">{node.desc}</p>
+                      </div>
+                    </motion.div>
+                  </Link>
                 </motion.div>
-                <div className="flex items-center gap-2.5 text-sm">
-                  <span className="text-muted-foreground">完成一轮</span>
-                  <motion.div 
-                    animate={{ x: [0, 4, 0] }}
-                    transition={{ duration: 1.5, repeat: Infinity }}
-                  >
-                    <ArrowRight className="h-4 w-4 text-primary" />
-                  </motion.div>
-                  <span className="font-semibold text-chart-2">画像更完善</span>
-                  <motion.div 
-                    animate={{ x: [0, 4, 0] }}
-                    transition={{ duration: 1.5, repeat: Infinity, delay: 0.5 }}
-                  >
-                    <ArrowRight className="h-4 w-4 text-chart-2" />
-                  </motion.div>
-                  <span className="font-semibold text-chart-3">匹配更精准</span>
-                </div>
-              </div>
-            </motion.div>
+              );
+            })}
+
+            {/* Flow arrows - 位于相邻节点之间的轨道上 */}
+            {cycleNodes.map((_, i) => {
+              const TRACK_RADIUS = 225;
+              const NODE_SIZE = 72;
+              const nodeRadius = TRACK_RADIUS - NODE_SIZE / 2;
+              const nextI = (i + 1) % 7;
+              
+              // 计算两个相邻节点的位置
+              const angle1 = (i * 360 / 7) - 90;
+              const angle2 = (nextI * 360 / 7) - 90;
+              const radian1 = (angle1 * Math.PI) / 180;
+              const radian2 = (angle2 * Math.PI) / 180;
+              const x1 = Math.cos(radian1) * nodeRadius;
+              const y1 = Math.sin(radian1) * nodeRadius;
+              const x2 = Math.cos(radian2) * nodeRadius;
+              const y2 = Math.sin(radian2) * nodeRadius;
+              
+              // 箭头位于两个节点的中点
+              const midX = (x1 + x2) / 2;
+              const midY = (y1 + y2) / 2;
+              const arrowAngle = Math.atan2(y2 - y1, x2 - x1) * (180 / Math.PI);
+              
+              return (
+                <motion.div
+                  key={`arrow-${i}`}
+                  initial={{ opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
+                  viewport={{ once: true }}
+                  animate={{ scale: [1, 1.3, 1], opacity: [0.4, 0.7, 0.4] }}
+                  className="absolute inset-0 flex items-center justify-center"
+                  style={{
+                    transform: `translate(${midX}px, ${midY}px)`,
+                  }}
+                >
+                  <ArrowRight 
+                    className="h-5 w-5 text-primary/60"
+                    style={{ transform: `rotate(${arrowAngle}deg)` }}
+                  />
+                </motion.div>
+              );
+            })}
           </div>
+
+          {/* Cycle explanation */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 1.2, duration: 0.5 }}
+            className="mt-10 text-center"
+          >
+            <div className="inline-flex items-center gap-3 rounded-2xl border border-primary/20 bg-gradient-to-r from-primary/5 via-chart-2/5 to-chart-3/5 px-8 py-4 backdrop-blur-sm shadow-lg">
+              <motion.div 
+                animate={{ rotate: 360 }}
+                transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
+                className="flex items-center justify-center"
+              >
+                <RefreshCw className="h-5 w-5 text-primary" />
+              </motion.div>
+              <div className="flex items-center gap-2.5 text-sm">
+                <span className="text-muted-foreground">完成一轮</span>
+                <motion.div 
+                  animate={{ x: [0, 4, 0] }}
+                  transition={{ duration: 1.5, repeat: Infinity }}
+                >
+                  <ArrowRight className="h-4 w-4 text-primary" />
+                </motion.div>
+                <span className="font-semibold text-chart-2">画像更完善</span>
+                <motion.div 
+                  animate={{ x: [0, 4, 0] }}
+                  transition={{ duration: 1.5, repeat: Infinity, delay: 0.5 }}
+                >
+                  <ArrowRight className="h-4 w-4 text-chart-2" />
+                </motion.div>
+                <span className="font-semibold text-chart-3">匹配更精准</span>
+              </div>
+            </div>
+          </motion.div>
 
           {/* Bottom CTA */}
           <motion.div
