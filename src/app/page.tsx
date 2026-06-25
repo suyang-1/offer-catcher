@@ -18,14 +18,20 @@ const cycleNodes = [
   { icon: Sparkles, title: '职业导师', desc: '规划路径', href: '/mentor', gradient: 'from-chart-1 to-chart-1/60' },
 ];
 
-// 计算圆周上的位置 (半径200px, 从顶部开始顺时针)
-const getNodePosition = (index: number, radius: number = 200) => {
-  const angle = (index * 360 / cycleNodes.length) - 90; // 从顶部开始
+// 计算圆周上的位置 - 节点中心位于轨道上
+// 轨道直径450px → 半径225px，节点直径72px → 节点应在半径(225-36)=189px处让节点边缘贴轨道
+// 但为了视觉效果，节点中心位于轨道线内侧更美观
+const getNodePosition = (index: number, radius: number = 190) => {
+  const totalNodes = 7;
+  const angle = (index * 360 / totalNodes) - 90; // 从顶部开始顺时针
   const radian = (angle * Math.PI) / 180;
   const x = Math.cos(radian) * radius;
   const y = Math.sin(radian) * radius;
   return { x, y, angle };
 };
+
+// 轨道半径（用于箭头位置计算）
+const TRACK_RADIUS = 190;
 
 export default function HomePage() {
   return (
@@ -189,19 +195,23 @@ export default function HomePage() {
               </motion.div>
             </motion.div>
 
-            {/* Cycle nodes - evenly distributed using trigonometry */}
+            {/* Cycle nodes - evenly distributed ON the track */}
             <div className="relative h-[450px] w-[450px] mx-auto">
               {cycleNodes.map((node, i) => {
-                const { x, y } = getNodePosition(i, 175);
+                const { x, y, angle } = getNodePosition(i, TRACK_RADIUS);
                 return (
                   <motion.div
                     key={node.title}
-                    initial={{ opacity: 0, x: 0, y: 0, scale: 0 }}
-                    whileInView={{ opacity: 1, x, y, scale: 1 }}
+                    initial={{ opacity: 0, scale: 0 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
-                    transition={{ delay: i * 0.08 + 0.3, duration: 0.5, type: 'spring', stiffness: 100 }}
-                    className="absolute left-1/2 top-1/2"
-                    style={{ transform: 'translate(-50%, -50%)' }}
+                    transition={{ delay: i * 0.1 + 0.3, duration: 0.5, type: 'spring', stiffness: 100 }}
+                    className="absolute"
+                    style={{
+                      left: `calc(50% + ${x}px)`,
+                      top: `calc(50% + ${y}px)`,
+                      transform: 'translate(-50%, -50%)',
+                    }}
                   >
                     <Link href={node.href} className="group block">
                       <motion.div
@@ -237,11 +247,11 @@ export default function HomePage() {
               {/* Animated flow arrows between nodes */}
               {cycleNodes.map((_, i) => {
                 const nextI = (i + 1) % cycleNodes.length;
-                const { x: x1, y: y1 } = getNodePosition(i, 175);
-                const { x: x2, y: y2 } = getNodePosition(nextI, 175);
+                const { x: x1, y: y1 } = getNodePosition(i, TRACK_RADIUS);
+                const { x: x2, y: y2 } = getNodePosition(nextI, TRACK_RADIUS);
                 const midX = (x1 + x2) / 2;
                 const midY = (y1 + y2) / 2;
-                const angle = Math.atan2(y2 - y1, x2 - x1) * (180 / Math.PI);
+                const arrowAngle = Math.atan2(y2 - y1, x2 - x1) * (180 / Math.PI);
                 
                 return (
                   <motion.div
@@ -249,16 +259,18 @@ export default function HomePage() {
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
-                    transition={{ delay: i * 0.08 + 0.6 }}
-                    animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.6, 0.3] }}
-                    className="absolute left-1/2 top-1/2"
-                    style={{ 
-                      transform: `translate(calc(-50% + ${midX}px), calc(-50% + ${midY}px))`,
+                    transition={{ delay: i * 0.1 + 0.6 }}
+                    animate={{ scale: [1, 1.3, 1], opacity: [0.4, 0.7, 0.4] }}
+                    className="absolute"
+                    style={{
+                      left: `calc(50% + ${midX}px)`,
+                      top: `calc(50% + ${midY}px)`,
+                      transform: 'translate(-50%, -50%)',
                     }}
                   >
                     <ArrowRight 
-                      className="h-4 w-4 text-primary/50"
-                      style={{ transform: `rotate(${angle}deg)` }}
+                      className="h-5 w-5 text-primary/60"
+                      style={{ transform: `rotate(${arrowAngle}deg)` }}
                     />
                   </motion.div>
                 );
