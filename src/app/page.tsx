@@ -2,10 +2,9 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { motion, type Variants } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Target, Briefcase, BarChart3, Sliders, ArrowRight, Sparkles, FileText, MessageSquare, RefreshCw, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Header } from '@/components/header';
 
 // 闭环节点配置 - 7个模块均匀分布在圆周上
@@ -26,78 +25,6 @@ const getNodePosition = (index: number, radius: number = 200) => {
   const x = Math.cos(radian) * radius;
   const y = Math.sin(radian) * radius;
   return { x, y, angle };
-};
-
-const features = [
-  {
-    icon: FileText,
-    title: '简历分析',
-    description: 'AI智能解析简历，自动提取技能画像，提供专业简历优化建议',
-    href: '/resume',
-    color: 'text-chart-5',
-    bg: 'bg-chart-5/10',
-  },
-  {
-    icon: Target,
-    title: '用户画像构建',
-    description: '通过交互式技能卡片，构建你的能力画像，定义技能熟练度与性格维度',
-    href: '/profile',
-    color: 'text-primary',
-    bg: 'bg-primary/10',
-  },
-  {
-    icon: Briefcase,
-    title: '岗位浏览',
-    description: '浏览结构化岗位数据，深入了解每个岗位的技能要求与性格适配',
-    href: '/jobs',
-    color: 'text-chart-2',
-    bg: 'bg-chart-2/10',
-  },
-  {
-    icon: BarChart3,
-    title: '匹配分析',
-    description: '智能计算你与岗位的匹配程度，获得差距分析与优化建议',
-    href: '/result',
-    color: 'text-chart-3',
-    bg: 'bg-chart-3/10',
-  },
-  {
-    icon: Sliders,
-    title: '模拟优化',
-    description: '实时调整你的条件参数，观察匹配度变化，找到最优提升路径',
-    href: '/simulator',
-    color: 'text-chart-4',
-    bg: 'bg-chart-4/10',
-  },
-  {
-    icon: MessageSquare,
-    title: 'HR模拟面试',
-    description: '与AI面试官对话，模拟真实面试场景，获得专业反馈和评分',
-    href: '/interview',
-    color: 'text-chart-5',
-    bg: 'bg-chart-5/10',
-  },
-  {
-    icon: Sparkles,
-    title: '职业规划导师',
-    description: '与AI导师对话，发现职业兴趣，制定可执行的职业规划',
-    href: '/mentor',
-    color: 'text-primary',
-    bg: 'bg-primary/10',
-  },
-];
-
-const container: Variants = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: { staggerChildren: 0.12 },
-  },
-};
-
-const item: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } },
 };
 
 export default function HomePage() {
@@ -176,47 +103,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Features */}
-      <section className="mx-auto max-w-5xl px-6 pb-28">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="mb-10 text-center"
-        >
-          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
-            全方位求职<span className="text-primary">智能引擎</span>
-          </h2>
-          <p className="mt-2 text-muted-foreground">从画像构建到拿到offer，每一步都有AI助力</p>
-        </motion.div>
-        <motion.div
-          variants={container}
-          initial="hidden"
-          animate="show"
-          className="grid gap-6 sm:grid-cols-2"
-        >
-          {features.map((feature) => (
-            <motion.div key={feature.href} variants={item}>
-              <Link href={feature.href} className="block h-full">
-                <Card className="group h-full transition-all duration-300 hover:border-primary/30 hover:shadow-md">
-                  <CardHeader>
-                    <div className={`mb-3 flex h-10 w-10 items-center justify-center rounded-lg ${feature.bg}`}>
-                      <feature.icon className={`h-5 w-5 ${feature.color}`} />
-                    </div>
-                    <CardTitle className="text-lg">{feature.title}</CardTitle>
-                    <CardDescription className="text-sm leading-relaxed">
-                      {feature.description}
-                    </CardDescription>
-                  </CardHeader>
-                </Card>
-              </Link>
-            </motion.div>
-          ))}
-        </motion.div>
-      </section>
-
-      {/* Closed-loop Cycle Flow */}
+      {/* Dynamic Cycle Flow - Main Module Entry */}
       <section className="relative overflow-hidden border-t border-border/60 bg-gradient-to-b from-muted/30 via-background to-muted/20">
         {/* Decorative background */}
         <div className="absolute inset-0 overflow-hidden">
