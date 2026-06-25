@@ -196,108 +196,231 @@ export default function HomePage() {
         </motion.div>
       </section>
 
-      {/* How it works */}
-      <section className="relative overflow-hidden border-t border-border/60 bg-muted/30">
-        {/* Decorative background elements */}
-        <div className="absolute left-1/4 top-0 h-64 w-64 rounded-full bg-primary/5 blur-3xl" />
-        <div className="absolute bottom-0 right-1/4 h-48 w-48 rounded-full bg-chart-2/5 blur-3xl" />
+      {/* Closed-loop Cycle Flow */}
+      <section className="relative overflow-hidden border-t border-border/60 bg-gradient-to-b from-muted/30 via-background to-muted/20">
+        {/* Decorative background */}
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[600px] w-[600px] rounded-full bg-primary/3 blur-3xl" />
+          <div className="absolute left-1/4 top-1/3 h-48 w-48 rounded-full bg-chart-2/5 blur-2xl animate-pulse" style={{ animationDuration: '4s' }} />
+          <div className="absolute right-1/4 bottom-1/3 h-48 w-48 rounded-full bg-chart-3/5 blur-2xl animate-pulse" style={{ animationDuration: '5s' }} />
+        </div>
 
-        <div className="relative mx-auto max-w-5xl px-6 py-24">
+        <div className="relative mx-auto max-w-6xl px-6 py-20">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="mb-16 text-center"
+            className="mb-12 text-center"
           >
             <div className="mb-4 inline-flex items-center rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-sm text-primary">
-              <Target className="mr-2 h-3.5 w-3.5" />
-              四步开启求职新旅程
+              <Sparkles className="mr-2 h-3.5 w-3.5" />
+              持续优化的求职闭环
             </div>
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-              你的<span className="text-primary">offer</span>之路
+              从<span className="text-primary">画像</span>到<span className="text-chart-3">offer</span>，再回到<span className="text-chart-2">画像</span>
             </h2>
+            <p className="mt-3 text-muted-foreground max-w-xl mx-auto">
+              每一步都有收获，每一次循环都更接近理想岗位
+            </p>
           </motion.div>
 
-          {/* Timeline steps */}
-          <div className="relative">
-            {/* Connecting line */}
-            <div className="absolute left-1/2 top-0 hidden h-full w-px -translate-x-1/2 bg-gradient-to-b from-primary/30 via-primary/10 to-transparent lg:block" />
+          {/* Cycle Flow Diagram */}
+          <div className="relative mx-auto max-w-4xl">
+            {/* Central hub - Penguin mascot */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.5 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10"
+            >
+              <div className="relative flex flex-col items-center">
+                <div className="relative h-28 w-28 rounded-full bg-gradient-to-br from-primary/20 to-chart-2/20 ring-4 ring-primary/10 shadow-lg flex items-center justify-center animate-pulse" style={{ animationDuration: '3s' }}>
+                  <Image 
+                    src="/mascot.png" 
+                    alt="小鹅" 
+                    width={70} 
+                    height={70}
+                    style={{ width: 'auto', height: '70px' }}
+                    className="drop-shadow-md"
+                  />
+                </div>
+                <div className="mt-2 text-center">
+                  <span className="text-sm font-medium text-primary">你</span>
+                  <p className="text-xs text-muted-foreground">持续成长</p>
+                </div>
+              </div>
+            </motion.div>
 
-            <div className="space-y-12 lg:space-y-0 lg:grid lg:grid-cols-4 lg:gap-6">
+            {/* Outer ring - dashed circle */}
+            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[420px] w-[420px] rounded-full border-2 border-dashed border-primary/20" />
+            
+            {/* Rotating arrow indicator */}
+            <motion.div
+              initial={{ rotate: 0 }}
+              animate={{ rotate: 360 }}
+              transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
+              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[420px] w-[420px]"
+            >
+              <div className="absolute left-1/2 top-0 -translate-x-1/2">
+                <ArrowRight className="h-5 w-5 text-primary/40 rotate-90" />
+              </div>
+            </motion.div>
+
+            {/* Cycle nodes - arranged in a circle */}
+            <div className="relative h-[420px] w-[420px] mx-auto">
               {[
                 {
-                  step: '01',
-                  title: '构建画像',
-                  desc: '上传简历或手动添加技能、性格和偏好，AI帮你智能补全',
+                  title: '画像构建',
+                  desc: '技能·性格·偏好',
                   icon: Target,
-                  accent: 'from-chart-5 to-chart-5/60',
-                  ring: 'ring-chart-5/20',
+                  color: 'primary',
+                  href: '/profile',
+                  position: { top: '5%', left: '50%', transform: 'translateX(-50%)' },
+                  badge: '起点',
                 },
                 {
-                  step: '02',
+                  title: '简历分析',
+                  desc: 'AI智能解析',
+                  icon: FileText,
+                  color: 'chart-5',
+                  href: '/resume',
+                  position: { top: '25%', right: '5%', transform: 'none' },
+                  badge: '02',
+                },
+                {
+                  title: '岗位浏览',
+                  desc: '21+真实岗位',
+                  icon: Briefcase,
+                  color: 'chart-2',
+                  href: '/jobs',
+                  position: { bottom: '25%', right: '5%', transform: 'none' },
+                  badge: '03',
+                },
+                {
                   title: '智能匹配',
-                  desc: '多维度算法计算你与每个岗位的匹配程度，量化差距',
+                  desc: '差距分析',
                   icon: BarChart3,
-                  accent: 'from-chart-2 to-chart-2/60',
-                  ring: 'ring-chart-2/20',
+                  color: 'chart-3',
+                  href: '/result',
+                  position: { bottom: '5%', left: '50%', transform: 'translateX(-50%)' },
+                  badge: '04',
                 },
                 {
-                  step: '03',
+                  title: '模拟优化',
+                  desc: '实时调整',
+                  icon: Sliders,
+                  color: 'chart-4',
+                  href: '/simulator',
+                  position: { bottom: '25%', left: '5%', transform: 'none' },
+                  badge: '05',
+                },
+                {
                   title: '模拟面试',
-                  desc: '与AI面试官对话，模拟真实面试场景，获得反馈评分',
+                  desc: 'HR问答',
                   icon: MessageSquare,
-                  accent: 'from-chart-3 to-chart-3/60',
-                  ring: 'ring-chart-3/20',
+                  color: 'chart-1',
+                  href: '/interview',
+                  position: { top: '25%', left: '5%', transform: 'none' },
+                  badge: '06',
                 },
-                {
-                  step: '04',
-                  title: '规划提升',
-                  desc: '导师帮你发现职业兴趣，制定可执行的成长路径',
-                  icon: Sparkles,
-                  accent: 'from-primary to-primary/60',
-                  ring: 'ring-primary/20',
-                },
-              ].map((s, i) => (
+              ].map((node, i) => (
                 <motion.div
-                  key={s.step}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  key={node.title}
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
-                  transition={{ delay: i * 0.15, duration: 0.5 }}
-                  className="group relative"
+                  transition={{ delay: i * 0.1 + 0.2, duration: 0.4 }}
+                  style={node.position}
+                  className="absolute"
                 >
-                  <div className="flex flex-col items-center text-center">
-                    {/* Step number + icon */}
-                    <div className={`relative mb-6 flex h-20 w-20 items-center justify-center`}>
-                      {/* Outer glow ring */}
-                      <div className={`absolute inset-0 rounded-full bg-gradient-to-br ${s.accent} opacity-15 blur-xl transition-all duration-500 group-hover:opacity-30 group-hover:blur-2xl`} />
-                      {/* Main circle */}
-                      <div className={`relative flex h-16 w-16 items-center justify-center rounded-full border-2 ring-4 ${s.ring} bg-background shadow-sm transition-all duration-300 group-hover:scale-110 group-hover:shadow-md`}>
-                        <s.icon className="h-7 w-7 text-foreground/80 transition-colors group-hover:text-primary" />
+                  <Link href={node.href} className="group block">
+                    <div className="relative flex flex-col items-center text-center">
+                      {/* Node circle */}
+                      <div className={`relative h-16 w-16 rounded-full bg-gradient-to-br from-${node.color}/15 to-${node.color}/5 ring-2 ring-${node.color}/30 shadow-sm transition-all duration-300 group-hover:ring-${node.color}/60 group-hover:shadow-md group-hover:scale-110 flex items-center justify-center`}>
+                        <node.icon className={`h-6 w-6 text-${node.color} transition-transform group-hover:scale-110`} />
+                        {/* Badge */}
+                        <div className={`absolute -top-1 -right-1 h-6 w-6 rounded-full bg-${node.color} text-xs font-bold text-white flex items-center justify-center shadow-sm`}>
+                          {node.badge}
+                        </div>
                       </div>
-                      {/* Step badge */}
-                      <div className={`absolute -right-1 -top-1 flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br ${s.accent} text-xs font-bold text-white shadow-sm`}>
-                        {s.step}
+                      {/* Label */}
+                      <div className="mt-2 max-w-[80px]">
+                        <p className="text-sm font-medium">{node.title}</p>
+                        <p className="text-xs text-muted-foreground">{node.desc}</p>
                       </div>
                     </div>
-
-                    {/* Content */}
-                    <h3 className="mb-2 text-lg font-semibold">{s.title}</h3>
-                    <p className="max-w-[200px] text-sm leading-relaxed text-muted-foreground">
-                      {s.desc}
-                    </p>
-                  </div>
-
-                  {/* Arrow between steps (hidden on last) */}
-                  {i < 3 && (
-                    <div className="absolute right-0 top-10 hidden -translate-x-1/2 text-muted-foreground/30 lg:block">
-                      <ArrowRight className="h-5 w-5" />
-                    </div>
-                  )}
+                  </Link>
                 </motion.div>
               ))}
+
+              {/* Return arrow - connecting back to start */}
+              <motion.div
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.8 }}
+                className="absolute top-[12%] left-[18%]"
+              >
+                <div className="flex flex-col items-center">
+                  <div className="text-xs text-muted-foreground bg-muted/50 rounded-full px-2 py-0.5 border border-border/50">
+                    职业导师反馈
+                  </div>
+                  <ArrowRight className="h-4 w-4 text-primary/50 rotate-[60deg] mt-1" />
+                </div>
+              </motion.div>
+
+              {/* Mentor node - special positioned */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.8 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.7, duration: 0.4 }}
+                className="absolute top-[15%] left-[8%]"
+              >
+                <Link href="/mentor" className="group block">
+                  <div className="relative flex flex-col items-center text-center">
+                    <div className="relative h-14 w-14 rounded-full bg-gradient-to-br from-chart-1/15 to-primary/5 ring-2 ring-chart-1/30 shadow-sm transition-all duration-300 group-hover:ring-chart-1/60 group-hover:shadow-md group-hover:scale-110 flex items-center justify-center">
+                      <Sparkles className="h-5 w-5 text-chart-1 transition-transform group-hover:scale-110" />
+                      <div className="absolute -top-1 -right-1 h-5 w-5 rounded-full bg-chart-1 text-xs font-bold text-white flex items-center justify-center shadow-sm">
+                        ✦
+                      </div>
+                    </div>
+                    <div className="mt-1.5 max-w-[70px]">
+                      <p className="text-xs font-medium">职业导师</p>
+                      <p className="text-xs text-muted-foreground">规划路径</p>
+                    </div>
+                  </div>
+                </Link>
+              </motion.div>
             </div>
+
+            {/* Cycle explanation */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 1, duration: 0.5 }}
+              className="mt-8 text-center"
+            >
+              <div className="inline-flex items-center gap-4 rounded-xl border border-border/50 bg-muted/30 px-6 py-3">
+                <div className="flex items-center gap-2">
+                  <div className="h-2 w-2 rounded-full bg-primary animate-pulse" />
+                  <span className="text-sm text-muted-foreground">完成一轮</span>
+                </div>
+                <ArrowRight className="h-4 w-4 text-muted-foreground" />
+                <div className="flex items-center gap-2">
+                  <div className="h-2 w-2 rounded-full bg-chart-2 animate-pulse" style={{ animationDelay: '0.5s' }} />
+                  <span className="text-sm font-medium">画像更完善</span>
+                </div>
+                <ArrowRight className="h-4 w-4 text-muted-foreground" />
+                <div className="flex items-center gap-2">
+                  <div className="h-2 w-2 rounded-full bg-chart-3 animate-pulse" style={{ animationDelay: '1s' }} />
+                  <span className="text-sm font-medium">匹配更精准</span>
+                </div>
+              </div>
+            </motion.div>
           </div>
 
           {/* Bottom CTA */}
@@ -305,14 +428,17 @@ export default function HomePage() {
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.6, duration: 0.5 }}
+            transition={{ delay: 1.2, duration: 0.5 }}
             className="mt-16 text-center"
           >
             <Link href="/profile">
-              <Button size="lg" className="gap-2 px-10">
-                立即开始 <ArrowRight className="h-4 w-4" />
+              <Button size="lg" className="gap-2 px-10 shadow-lg shadow-primary/20">
+                进入闭环 <ArrowRight className="h-4 w-4" />
               </Button>
             </Link>
+            <p className="mt-3 text-sm text-muted-foreground">
+              开启你的持续优化之旅
+            </p>
           </motion.div>
         </div>
       </section>
